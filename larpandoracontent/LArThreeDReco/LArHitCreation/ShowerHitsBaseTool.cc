@@ -88,8 +88,6 @@ void ShowerHitsBaseTool::FilterCaloHits(
 {
     for (const CaloHit *const pCaloHit : inputCaloHitVector)
     {
-        const float x{pSeedHit->GetPositionVector().GetX()};
-
         if (m_useGeometryConstraints)
         {
             const LArCaloHit *pLArSeedHit{dynamic_cast<const LArCaloHit *>(pSeedHit)};
@@ -112,8 +110,7 @@ void ShowerHitsBaseTool::FilterCaloHits(
                 continue;
         }
 
-        const float deltaX{pCaloHit->GetPositionVector().GetX() - x};
-
+        const float deltaX{pCaloHit->GetPositionVector().GetX() - pSeedHit->GetPositionVector().GetX()};
         if (std::fabs(deltaX) < m_xTolerance)
             outputCaloHitVector.push_back(pCaloHit);
     }
